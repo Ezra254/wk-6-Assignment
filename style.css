@@ -1,0 +1,153 @@
+:root {
+    --bg: #0f172a;
+    --bg-elev: #111827;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --primary: #60a5fa;
+    --danger: #f87171;
+    --success: #34d399;
+    --border: #1f2937;
+}
+
+/* Light theme overrides */
+html.light {
+    --bg: #f8fafc;
+    --bg-elev: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #2563eb;
+    --danger: #dc2626;
+    --success: #059669;
+    --border: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.site-header, .site-footer {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+}
+.site-footer { border-top: 1px solid var(--border); border-bottom: none; }
+
+.container { max-width: 1000px; margin: 0 auto; padding: 1.25rem; }
+.card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+
+.btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    padding: 0.5rem 0.9rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 120ms ease, transform 80ms ease;
+}
+.btn:hover { background: rgba(255,255,255,0.06); }
+.btn:active { transform: translateY(1px); }
+.btn[aria-pressed="true"] { outline: 2px solid var(--primary); }
+.btn-secondary { color: var(--muted); }
+
+.input {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+.label { display: block; margin: 0.25rem 0 0.35rem; color: var(--muted); }
+.note { color: var(--muted); min-height: 1.25rem; }
+
+.hover-box {
+    margin-top: 0.5rem;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.counter { display: flex; align-items: center; gap: 0.75rem; }
+.count { font-size: 1.5rem; min-width: 2ch; text-align: center; }
+
+.accordion { display: grid; gap: 0.5rem; }
+.accordion-header {
+    width: 100%;
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+.accordion-header[aria-expanded="true"] { outline: 2px solid var(--primary); }
+.accordion-panel {
+    border-left: 3px solid var(--border);
+    padding: 0.5rem 0.8rem;
+}
+
+.form-row { margin: 0.75rem 0; }
+.form-row-inline { display: flex; align-items: center; gap: 0.75rem; }
+.checkbox { color: var(--muted); }
+.error { color: var(--danger); min-height: 1.1rem; display: inline-block; }
+.success { color: var(--success); }
+.form-actions { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
+
+/* Dropdown */
+.dropdown { position: relative; display: inline-block; }
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 180px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.25rem;
+    list-style: none;
+}
+.dropdown-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.45rem 0.6rem;
+    background: transparent;
+    color: var(--text);
+    border: none;
+    text-decoration: none;
+    border-radius: 8px;
+}
+.dropdown-item:hover { background: rgba(255,255,255,0.06); }
+
+/* Tabs */
+.tablist { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+.tab {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    padding: 0.4rem 0.7rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.tab[aria-selected="true"] { outline: 2px solid var(--primary); }
+.tabpanel { border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; }
+

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Interactive Web Pages with JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1>Interactive Web Pages with JavaScript</h1>
+        <button id="themeToggle" class="btn" aria-pressed="false">Toggle Dark Mode</button>
+    </header>
+
+    <main class="container">
+        <section aria-labelledby="events-title" class="card">
+            <h2 id="events-title">Part 1: Event Handling Demos</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Click + Mouseover</h3>
+                    <button id="clickMe" class="btn">Click me</button>
+                    <p id="clickResult" class="note" aria-live="polite"></p>
+
+                    <div id="hoverBox" class="hover-box" tabindex="0" aria-label="Hover or focus box">
+                        Hover or focus me
+                    </div>
+                    <p id="hoverResult" class="note" aria-live="polite"></p>
+                </div>
+                <div>
+                    <h3>Keyboard + Input</h3>
+                    <label for="liveInput" class="label">Type something</label>
+                    <input id="liveInput" type="text" class="input" placeholder="Start typing..." autocomplete="off">
+                    <p id="inputMirror" class="note" aria-live="polite"></p>
+
+                    <label for="keyWatcher" class="label">Key watcher</label>
+                    <input id="keyWatcher" type="text" class="input" placeholder="Press any key">
+                    <p id="keyResult" class="note" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="interactive-title" class="card">
+            <h2 id="interactive-title">Part 2: Interactive Elements</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Counter</h3>
+                    <div class="counter">
+                        <button id="decrement" class="btn" aria-label="Decrement">-</button>
+                        <output id="count" class="count" aria-live="polite">0</output>
+                        <button id="increment" class="btn" aria-label="Increment">+</button>
+                    </div>
+                    <button id="reset" class="btn btn-secondary">Reset</button>
+                </div>
+                <div>
+                    <h3>FAQ Accordion</h3>
+                    <div class="accordion" id="faq">
+                        <button class="accordion-header" aria-expanded="false">What is this assignment about?</button>
+                        <div class="accordion-panel" hidden>
+                            <p>It focuses on events, DOM manipulation, and custom form validation.</p>
+                        </div>
+                        <button class="accordion-header" aria-expanded="false">Do I need a library?</button>
+                        <div class="accordion-panel" hidden>
+                            <p>No. Use vanilla JavaScript with event listeners and DOM APIs.</p>
+                        </div>
+                        <button class="accordion-header" aria-expanded="false">Will it be fun?</button>
+                        <div class="accordion-panel" hidden>
+                            <p>Absolutely! You will make the page dynamic and engaging.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="grid-2" style="margin-top: 1rem;">
+                <div>
+                    <h3>Dropdown Menu</h3>
+                    <div class="dropdown" id="profileDropdown">
+                        <button class="btn dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu">Profile ▾</button>
+                        <ul class="dropdown-menu" id="profileMenu" role="menu" hidden>
+                            <li role="menuitem"><a href="#" class="dropdown-item">View profile</a></li>
+                            <li role="menuitem"><a href="#" class="dropdown-item">Settings</a></li>
+                            <li role="menuitem"><button type="button" class="dropdown-item">Sign out</button></li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <h3>Tabbed Interface</h3>
+                    <div class="tabs" id="demoTabs">
+                        <div class="tablist" role="tablist" aria-label="Example tabs">
+                            <button role="tab" aria-selected="true" aria-controls="tab-panel-1" id="tab-1" class="tab">Overview</button>
+                            <button role="tab" aria-selected="false" aria-controls="tab-panel-2" id="tab-2" class="tab">Details</button>
+                            <button role="tab" aria-selected="false" aria-controls="tab-panel-3" id="tab-3" class="tab">Reviews</button>
+                        </div>
+                        <div id="tab-panel-1" role="tabpanel" aria-labelledby="tab-1" class="tabpanel">This is the overview content.</div>
+                        <div id="tab-panel-2" role="tabpanel" aria-labelledby="tab-2" class="tabpanel" hidden>Here are more details with extra information.</div>
+                        <div id="tab-panel-3" role="tabpanel" aria-labelledby="tab-3" class="tabpanel" hidden>These are user reviews and comments.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="form-title" class="card">
+            <h2 id="form-title">Part 3: Form with Custom Validation</h2>
+            <form id="signupForm" novalidate>
+                <div class="form-row">
+                    <label for="name" class="label">Full name</label>
+                    <input id="name" name="name" type="text" class="input" placeholder="Ada Lovelace">
+                    <small class="error" id="nameError" aria-live="polite"></small>
+                </div>
+                <div class="form-row">
+                    <label for="email" class="label">Email</label>
+                    <input id="email" name="email" type="email" class="input" placeholder="you@example.com">
+                    <small class="error" id="emailError" aria-live="polite"></small>
+                </div>
+                <div class="form-row">
+                    <label for="password" class="label">Password</label>
+                    <input id="password" name="password" type="password" class="input" placeholder="At least 8 chars, 1 number">
+                    <small class="error" id="passwordError" aria-live="polite"></small>
+                </div>
+                <div class="form-row">
+                    <label for="confirm" class="label">Confirm password</label>
+                    <input id="confirm" name="confirm" type="password" class="input" placeholder="Repeat password">
+                    <small class="error" id="confirmError" aria-live="polite"></small>
+                </div>
+                <div class="form-row form-row-inline">
+                    <label class="checkbox">
+                        <input id="terms" name="terms" type="checkbox"> I agree to the terms
+                    </label>
+                    <small class="error" id="termsError" aria-live="polite"></small>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn">Create account</button>
+                    <p id="formSuccess" class="success" role="status" aria-live="polite"></p>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
+
